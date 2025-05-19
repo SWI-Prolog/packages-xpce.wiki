@@ -66,7 +66,8 @@
   - [ ] According to nvdia-smi, there is a video memory leak while scrolling around in a big file.
   - [ ] Scrolling a long file (library(clpfd)) lags while dragging the scrollbar.  Can we early skip the redraw?  Maybe poll
 	for messages until we get none? Yes, see `SDL_HasEvents()`
-  - [ ] Popup window is a little too big
+  - [x] Popup window is a little too big
+  - [ ] When displayed on a sub-window, popup is misplaced.
   - [ ] Moving and resizing objects "sprays"
     - [ ] In part solved using `FloatArea()`.  See `r_box()` and `r_ellipse()`
   - [x] GUI debugger shows background below binding window
