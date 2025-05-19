@@ -83,9 +83,3 @@
   - Test X11: `SDL_VIDEODRIVER=x11 src/swipl gr.pl`. Seems to work
     nicely.
   - Headless testing: `SDL_VIDEODRIVER=dummy src/swipl gr.pl`
-
-## Compatibility notes
-
-  - To fill an object with the foreground colour, the old system
-    would fill with @black_image and set the colour.  The new
-	system uses the reserved names `foreground` and `background`.
