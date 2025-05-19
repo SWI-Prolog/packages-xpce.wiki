@@ -1,0 +1,91 @@
+# Porting xpce to SDL
+
+## Design Issues
+
+  - [ ] E.g., the tree images of `nav` should use foreground and
+    background colour.   Think about dark theme!
+	- [ ] Introduce bitmaps after all?
+	- [ ] Provide themed images.
+  - [ ] How can we deal with grabbing the mouse?
+    - Wayland grabs the pointer in a down/drag/up sequence.
+	  - [x] Forward to initial window
+    - Wayland refuses to grab the pointer except for down/drag/up sequence
+    - [x] Set this in the application and forward all mouse events
+	  to the grabbing window?
+	  - [x] Add event->frame to keep track of the original frame
+	  - [x] Adjust get_xy_event() to use the proper logic:
+		- [x] If receiver in ev->frame, we can do the usual logic
+		- [x] Else we cannot determine the position.  Fail?
+  - [ ] How to deal with monitors/displays?   As is, we had multiple
+    X11 connections, each represented by a display and on that
+	sub-areas which represented multiple monitors.  SDL only
+	has multiple displays.
+	- [ ] See also `frame->open_centered`.
+  - [x] How to deal with frame<-confirm and `frame<-confirm_centered`
+    - [x] Pass window instead of point?
+  - [x] How to deal with waiting for sockets, etc.
+    - [x] Have a thread waiting for them and send a user event?
+  - [ ] How to deal with hi-res displays?  Can we simply set a scale factor at the window level?
+  - [ ] How to introduce transparency?   At the device/graphical level? Alternatively, at the colour level.
+  - [ ] Fill with images?
+  - [ ] Create coloured images from monochrome ones?
+
+
+## TODO
+
+  - [x] Support `image<-greyed` in `library(imageops)`.
+    - [x] Added `image<-grayscale`
+  - [x] Draw inside images.
+  - [ ] Handle failure of get_xy_event()
+  - [x] Implement tooltips
+    - [ ] Not properly resized when moving between adjacent objects with a tooltip.  See PceDraw graphical menu.
+  - [x] Implement graphical selection using inverted colours
+  - [ ] Close popup if pointer leaves the owning window and popup?
+    - [ ] Allow for a delay?
+  - [ ] Graphics
+	- [ ] Arc
+    - [x] Arrow
+	  - [ ] Use cairo's subpixel scaling for better rendering of
+		rotated arrows
+	- [x] Ellipse
+	- [x] Bezier curve
+      - [ ] Now uses interpolated path.  Should use Cairo native
+  - [x] Allow fill patterns to be specified as `foreground` or `background`.  This makes them adjust to the current colour.
+  - [ ] Modify frame drawing by (1) pre-paint window areas with the
+    window background (removes need for r_clear_outside()) and
+	draw nice lines for dragable borders.   The advantage is that
+	that works server- [ ]side.  Basically, that is the border around
+	all windows and lines between the sub tiles.
+	- [x] Clean windows and remove r_clear_outside()
+  - [ ] Use SDL_SetAppMetadata() and friends before SDL_init()
+
+## Bugs
+
+  - [x] ws_load_image() should properly cleanup the SDL surface
+        or create the ciaro surface as a copy.
+  - [ ] According to nvdia-smi, there is a video memory leak while scrolling around in a big file.
+  - [ ] Scrolling a long file (library(clpfd)) lags while dragging the scrollbar.  Can we early skip the redraw?  Maybe poll
+	for messages until we get none? Yes, see `SDL_HasEvents()`
+  - [ ] Popup window is a little too big
+  - [ ] Moving and resizing objects "sprays"
+    - [ ] In part solved using `FloatArea()`.  See `r_box()` and `r_ellipse()`
+  - [x] GUI debugger shows background below binding window
+  - [ ] GUI debugger variable window toggle of pin bitmap does not clear.
+  - [ ] PceDraw menus are white and there is no content.  Somehow
+    the converted .png does not draw transparent.
+  - [ ] Select tool of visual hierarchy does not handle cursor well.
+  - [ ] Visual hierarchy finding sub-graphicals seems buggy.
+  - [ ] Gui tracer on test_chat/0: jump over sentence/5 messes up the
+    stack view.
+
+## Testing
+
+  - Test X11: `SDL_VIDEODRIVER=x11 src/swipl gr.pl`. Seems to work
+    nicely.
+  - Headless testing: `SDL_VIDEODRIVER=dummy src/swipl gr.pl`
+
+## Compatibility notes
+
+  - To fill an object with the foreground colour, the old system
+    would fill with @black_image and set the colour.  The new
+	system uses the reserved names `foreground` and `background`.
