@@ -54,7 +54,7 @@
   - [ ] Modify frame drawing by (1) pre-paint window areas with the
     window background (removes need for r_clear_outside()) and
 	draw nice lines for dragable borders.   The advantage is that
-	that works server- [ ]side.  Basically, that is the border around
+	that works server-side.  Basically, that is the border around
 	all windows and lines between the sub tiles.
 	- [x] Clean windows and remove r_clear_outside()
   - [ ] Use SDL_SetAppMetadata() and friends before SDL_init()
@@ -68,15 +68,15 @@
 	for messages until we get none? Yes, see `SDL_HasEvents()`
   - [x] Popup window is a little too big
   - [ ] When displayed on a sub-window, popup is misplaced.
+  - [x] Opening a popup on a tab label raises an error (wrong `@arg1` context)
   - [ ] Moving and resizing objects "sprays"
     - [ ] In part solved using `FloatArea()`.  See `r_box()` and `r_ellipse()`
   - [x] GUI debugger shows background below binding window
   - [ ] GUI debugger variable window toggle of pin bitmap does not clear.
-  - [ ] PceDraw menus are white and there is no content.  Somehow
-    the converted .png does not draw transparent.
+  - [x] PceDraw menus are white.  Somehow the converted .png does not draw transparent.
   - [ ] Select tool of visual hierarchy does not handle cursor well.
   - [ ] Visual hierarchy finding sub-graphicals seems buggy.
-  - [ ] Gui tracer on test_chat/0: jump over sentence/5 messes up the
+  - [x] Gui tracer on test_chat/0: jump over sentence/5 messes up the
     stack view.
 
 ## Testing
