@@ -6,7 +6,7 @@
     background colour.   Think about dark theme!
 	- [ ] Introduce bitmaps after all?
 	- [ ] Provide themed images.
-  - [ ] How can we deal with grabbing the mouse?
+  - [x] How can we deal with grabbing the mouse?
     - Wayland grabs the pointer in a down/drag/up sequence.
 	  - [x] Forward to initial window
     - Wayland refuses to grab the pointer except for down/drag/up sequence
@@ -20,7 +20,7 @@
     X11 connections, each represented by a display and on that
 	sub-areas which represented multiple monitors.  SDL only
 	has multiple displays.
-	- [ ] See also `frame->open_centered`.
+	- See also `frame->open_centered`.
   - [x] How to deal with frame<-confirm and `frame<-confirm_centered`
     - [x] Pass window instead of point?
   - [x] How to deal with waiting for sockets, etc.
@@ -31,14 +31,14 @@
   - [ ] Create coloured images from monochrome ones?
 
 
-## TODO
+## TODOs for replacing X11/Win32
 
   - [x] Support `image<-greyed` in `library(imageops)`.
     - [x] Added `image<-grayscale`
   - [x] Draw inside images.
   - [ ] Handle failure of get_xy_event()
   - [x] Implement tooltips
-    - [ ] Not properly resized when moving between adjacent objects with a tooltip.  See PceDraw graphical menu.
+    - [ ] Not properly placed and resized when moving between adjacent objects with a tooltip.  See PceDraw graphical menu.
   - [x] Implement graphical selection using inverted colours
   - [ ] Close popup if pointer leaves the owning window and popup?
     - [ ] Allow for a delay?
@@ -57,7 +57,18 @@
 	that works server-side.  Basically, that is the border around
 	all windows and lines between the sub tiles.
 	- [x] Clean windows and remove r_clear_outside()
+	- [ ] Paint frame background as border and areas between tiles, indicating which can be resized.
   - [ ] Use SDL_SetAppMetadata() and friends before SDL_init()
+
+## TODOs for XPCE next generation
+
+  - [ ] Implement class `terminal` and allow running a Prolog thread with
+        I/O attached to it, replacing `swipl-win`
+  - [ ] Replace Postscript generation by Cairo.
+  - [ ] Add PDF generation based on Cairo
+  - [ ] Add transparency for graphicals
+  - [ ] Add (matrix) transform to graphics.  Should this be at the level
+        of class `device` or `graphical`?
 
 ## Bugs
 
@@ -67,7 +78,7 @@
   - [ ] Scrolling a long file (library(clpfd)) lags while dragging the scrollbar.  Can we early skip the redraw?  Maybe poll
 	for messages until we get none? Yes, see `SDL_HasEvents()`
   - [x] Popup window is a little too big
-  - [ ] When displayed on a sub-window, popup is misplaced.
+  - [x] When displayed on a sub-window, popup is misplaced.
   - [x] Opening a popup on a tab label raises an error (wrong `@arg1` context)
   - [ ] Moving and resizing objects "sprays"
     - [ ] In part solved using `FloatArea()`.  See `r_box()` and `r_ellipse()`
@@ -76,8 +87,7 @@
   - [x] PceDraw menus are white.  Somehow the converted .png does not draw transparent.
   - [ ] Select tool of visual hierarchy does not handle cursor well.
   - [ ] Visual hierarchy finding sub-graphicals seems buggy.
-  - [x] Gui tracer on test_chat/0: jump over sentence/5 messes up the
-    stack view.
+  - [x] Gui tracer on test_chat/0: jump over sentence/5 messes up the stack view.
 
 ## Testing
 
