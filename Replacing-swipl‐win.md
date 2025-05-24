@@ -8,3 +8,31 @@ This project adds a class `terminal_image`, similar to `text_image` that provide
     - Wrap the code into class `terminal_image`, using XPCE's core infrastructure.
     - Allow a Prolog thread to act as "client"
       - On non-Windows system, use a PTY for the interface.  This way we can reuse the `editline` command line editor.  Also `shell/0,1` and friends work out-of-the-box.
+
+## Tasks
+
+  - [ ] Implement `terminal_image`
+    - [x] Basic terminal rendering
+    - [x] Map events to terminal actions
+    - [x] Implement client interaction using POSIX pseudo terminal (PTY)
+    - [ ] How to deal with Windows?
+    - [ ] Implement ANSI terminal handling
+      - [x] Basic sequences
+      - [x] Bold and underline
+      - [x] The 16 ANSI colors
+      - [ ] 256 color scheme
+      - [ ] Direct color 
+  - [ ] Implement a Prolog library to create a fully functional terminal
+    - [ ] Wrap into class `terminal`
+      - [x] Add scrolling
+      - [x] Connect to a Prolog thread
+      - [ ] Add menu
+      - [ ] Allow multiple terminals (split horizontal/vertical)
+
+## Bugs/issues
+
+  - [ ] Do we need/want shell job control?
+  - [ ] `cls/0` often leads to assertion error
+  - [ ] Handle `\e[<n>@` to insert `<n>` spaces at the current location.  Needed for libedit insert.
+  - [ ] `less` quit does not properly clean screen
+  - [ ] `top` display top is garbage. 
