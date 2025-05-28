@@ -26,14 +26,16 @@ This project adds a class `terminal_image`, similar to `text_image` that provide
     - [ ] Wrap into class `terminal`
       - [x] Add scrolling
       - [x] Connect to a Prolog thread
-      - [ ] Add menu
-      - [ ] Allow multiple terminals (split horizontal/vertical)
+      - [x] Add menu
+      - [x] Allow multiple terminals (split horizontal/vertical)
+      - [ ] Proper history handling
+      - [ ] Deal with thread-local Prolog flags.
 
 ## Bugs/issues
 
   - [ ] Do we need/want shell job control?
-  - [ ] `cls/0` often leads to assertion error
-  - [ ] Handle `\e[<n>@` to insert `<n>` spaces at the current location.  Needed for libedit insert.
-  - [ ] `less` quit does not properly clean screen
+  - [x] `cls/0` often leads to assertion error
+  - [x] Handle `\e[<n>@` to insert `<n>` spaces at the current location.  Needed for libedit insert.
+  - [x] `less` quit does not properly clean screen
   - [ ] `top` display top is garbage. 
   - [ ] Trackpad scrolling seems broken.
