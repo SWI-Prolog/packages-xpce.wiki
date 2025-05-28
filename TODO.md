@@ -29,6 +29,19 @@
   - [ ] How to introduce transparency?   At the device/graphical level? Alternatively, at the colour level.
   - [ ] Fill with images?
   - [ ] Create coloured images from monochrome ones?
+  - [ ] Work around SDL _main thread_ issues.  Windows can only be created in the
+        thread that called `SDL_Init()`.  But, right now, it seems we can no longer
+		call `SDL_Init()` from a background thread.  Possibly we can initialize the
+		video subsystem in a background thread?  This seems to lock the SDL notion
+		of the main thread.
+		- It is claimed that on MacOS, SDL_Init() can only be used from the main thread.
+		- After the latest Fedora 42 update, calling SDL_Init() from another thread
+		  causes the Gtk window decoration to fail.
+		- [ ] We need better support for using multiple threads interactively
+		  - [ ] Deal with Prolog flags.  Introduce globally scoped flags? Is this a
+				flag property or a `set_prolog_flag/2` alternative?
+				Cause new flags to be globally scoped?
+		  - [ ] Deal with command line history
 
 
 ## TODOs for replacing X11/Win32
@@ -36,7 +49,7 @@
   - [x] Support `image<-greyed` in `library(imageops)`.
     - [x] Added `image<-grayscale`
   - [x] Draw inside images.
-  - [ ] Handle failure of get_xy_event()
+  - [x] Handle failure of get_xy_event()
   - [x] Implement tooltips
     - [ ] Not properly placed and resized when moving between adjacent objects with a tooltip.  See PceDraw graphical menu.
   - [x] Implement graphical selection using inverted colours
@@ -45,8 +58,7 @@
   - [ ] Graphics
 	- [ ] Arc
     - [x] Arrow
-	  - [ ] Use cairo's subpixel scaling for better rendering of
-		rotated arrows
+	  - [ ] Use cairo's subpixel scaling for better rendering of rotated arrows
 	- [x] Ellipse
 	- [x] Bezier curve
       - [ ] Now uses interpolated path.  Should use Cairo native
@@ -59,11 +71,21 @@
 	- [x] Clean windows and remove r_clear_outside()
 	- [ ] Paint frame background as border and areas between tiles, indicating which can be resized.
   - [ ] Use SDL_SetAppMetadata() and friends before SDL_init()
+  - [x] Reimplement in_pce_thread() using SDLs primitives for that.  See sdl.c,
+        `sdl_send()`
 
 ## TODOs for XPCE next generation
 
   - [ ] Implement class `terminal` and allow running a Prolog thread with
-        I/O attached to it, replacing `swipl-win`
+        I/O attached to it, replacing `swipl-win`.  Nicknamed _Epilog_
+		- [x] Port swipl-win code to an xpce class (`terminal_image`)
+		  - [ ] Implement triple click for line selection.
+		  - [ ] Implement more xterm/ANSI control sequences.
+		  - [ ] Deal with SIGWINSZ signal for informing processes?
+		  - [ ] Allow running arbitrary processes as primary process?
+		  - [ ] Windows port
+		  - [ ] Allow terminal popup to act on the current link?
+		- [x] Write _Epilog_ in Prolog as XPCE class
   - [ ] Replace Postscript generation by Cairo.
   - [ ] Add PDF generation based on Cairo
   - [ ] Add transparency for graphicals
@@ -83,7 +105,7 @@
   - [ ] Moving and resizing objects "sprays"
     - [ ] In part solved using `FloatArea()`.  See `r_box()` and `r_ellipse()`
   - [x] GUI debugger shows background below binding window
-  - [ ] GUI debugger variable window toggle of pin bitmap does not clear.
+  - [x] GUI debugger variable window toggle of pin bitmap does not clear.
   - [x] PceDraw menus are white.  Somehow the converted .png does not draw transparent.
   - [ ] Select tool of visual hierarchy does not handle cursor well.
   - [ ] Visual hierarchy finding sub-graphicals seems buggy.
