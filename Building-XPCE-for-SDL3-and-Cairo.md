@@ -47,9 +47,9 @@ Fedora 42 is the main development environment.
 
 Compilation works on MacOS.  There are several problems
 
-  - Resizing the _epilog_ terminal terminal sometimes causes memory errors.  This is a bit weird as the Fedora version passes with ASAN enabled.
-  - The terminal content writes over the scrollbar
-  - The fonts look rather rough.
+  - [ ] Resizing the _epilog_ terminal terminal sometimes causes memory errors.  This is a bit weird as the Fedora version passes with ASAN enabled.
+  - [x] The terminal content writes over the scrollbar
+  - [ ] The fonts look rather rough.
 
 ### Dependencies
 
