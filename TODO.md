@@ -31,17 +31,17 @@
   - [ ] Create coloured images from monochrome ones?
   - [ ] Work around SDL _main thread_ issues.  Windows can only be created in the
         thread that called `SDL_Init()`.  But, right now, it seems we can no longer
-		call `SDL_Init()` from a background thread.  Possibly we can initialize the
-		video subsystem in a background thread?  This seems to lock the SDL notion
-		of the main thread.
-		- It is claimed that on MacOS, SDL_Init() can only be used from the main thread.
-		- After the latest Fedora 42 update, calling SDL_Init() from another thread
-		  causes the Gtk window decoration to fail.
-		- [ ] We need better support for using multiple threads interactively
-		  - [ ] Deal with Prolog flags.  Introduce globally scoped flags? Is this a
-				flag property or a `set_prolog_flag/2` alternative?
-				Cause new flags to be globally scoped?
-		  - [ ] Deal with command line history
+	call `SDL_Init()` from a background thread.  Possibly we can initialize the
+	video subsystem in a background thread?  This seems to lock the SDL notion
+	of the main thread.
+	- It is claimed that on MacOS, SDL_Init() can only be used from the main thread.
+	- After the latest Fedora 42 update, calling SDL_Init() from another thread
+	  causes the Gtk window decoration to fail.
+	- [ ] We need better support for using multiple threads interactively
+	  - [ ] Deal with Prolog flags.  Introduce globally scoped flags? Is this a
+			flag property or a `set_prolog_flag/2` alternative?
+			Cause new flags to be globally scoped?
+	  - [ ] Deal with command line history
 
 
 ## TODOs for replacing X11/Win32
@@ -78,14 +78,14 @@
 
   - [ ] Implement class `terminal` and allow running a Prolog thread with
         I/O attached to it, replacing `swipl-win`.  Nicknamed _Epilog_
-		- [x] Port swipl-win code to an xpce class (`terminal_image`)
-		  - [ ] Implement triple click for line selection.
-		  - [ ] Implement more xterm/ANSI control sequences.
-		  - [ ] Deal with SIGWINSZ signal for informing processes?
-		  - [ ] Allow running arbitrary processes as primary process?
-		  - [ ] Windows port
-		  - [ ] Allow terminal popup to act on the current link?
-		- [x] Write _Epilog_ in Prolog as XPCE class
+	- [x] Port swipl-win code to an xpce class (`terminal_image`)
+	  - [ ] Implement triple click for line selection.
+	  - [ ] Implement more xterm/ANSI control sequences.
+	  - [ ] Deal with SIGWINSZ signal for informing processes?
+	  - [ ] Allow running arbitrary processes as primary process?
+	  - [ ] Windows port
+	  - [ ] Allow terminal popup to act on the current link?
+	- [x] Write _Epilog_ in Prolog as XPCE class
   - [ ] Replace Postscript generation by Cairo.
   - [ ] Add PDF generation based on Cairo
   - [ ] Add transparency for graphicals
