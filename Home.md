@@ -1,4 +1,4 @@
-# Porting xpce to SDL + Cairo + Pango
+# Porting xpce to SDL+Cairo+Pango
 
 This wiki is not (yet) about XPCE in general.  It is about modernising XPCE.  The project addresses three issues
 
