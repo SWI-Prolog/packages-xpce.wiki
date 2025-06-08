@@ -78,7 +78,7 @@
 
   - [ ] Implement class `terminal` and allow running a Prolog thread with
         I/O attached to it, replacing `swipl-win`.  Nicknamed _Epilog_
-        See [Replacing swipl-win](Replacing swipl-win)
+        See [[Replacing swipl-win]]
   - [ ] Replace Postscript generation by Cairo.
   - [ ] Add PDF generation based on Cairo
   - [ ] Add transparency for graphicals
