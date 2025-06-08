@@ -16,16 +16,18 @@
 	  - [x] Adjust get_xy_event() to use the proper logic:
 		- [x] If receiver in ev->frame, we can do the usual logic
 		- [x] Else we cannot determine the position.  Fail?
-  - [ ] How to deal with monitors/displays?   As is, we had multiple
-    X11 connections, each represented by a display and on that
-	sub-areas which represented multiple monitors.  SDL only
-	has multiple displays.
-	- See also `frame->open_centered`.
+  - [ ] How to deal with monitors/displays?   As is, we had multiple X11 connections, each represented by a display and on that sub-areas which represented multiple monitors.  SDL only has multiple displays.  Displays may have different "pixel densities"
+    - [x] How to deal with hi-res displays?  SDL uses logical coordinates.   By default, these are 1:1 mapped on traditional displays and typically 1:2 on hi-res displays such as 4K monitors and Mac retina displays.
+      - [x] Tell SDL we are hi-res aware.  This means the SDL window is in raw pixels
+      - [x] Make our XPCE window backing pixmap match the SDL window resolution
+      - [x] Use cairo_scale() to allow us using logical coordinates
+      - [x] Make frame (SDL window) redraw aware of the scaling.
+    - [ ] Use the logical/physical mapping to rescale windows using Ctrl+0-
+    - [ ] Support multiple displays with different logical/physical mappings
   - [x] How to deal with frame<-confirm and `frame<-confirm_centered`
     - [x] Pass window instead of point?
   - [x] How to deal with waiting for sockets, etc.
     - [x] Have a thread waiting for them and send a user event?
-  - [ ] How to deal with hi-res displays?  Can we simply set a scale factor at the window level?
   - [ ] How to introduce transparency?   At the device/graphical level? Alternatively, at the colour level.
   - [ ] Fill with images?
   - [ ] Create coloured images from monochrome ones?
