@@ -61,7 +61,7 @@
 	  - [ ] Use cairo's subpixel scaling for better rendering of rotated arrows
 	- [x] Ellipse
 	- [x] Bezier curve
-      - [ ] Now uses interpolated path.  Should use Cairo native
+      - [x] Now uses interpolated path.  Should use Cairo native
   - [x] Allow fill patterns to be specified as `foreground` or `background`.  This makes them adjust to the current colour.
   - [ ] Modify frame drawing by (1) pre-paint window areas with the
     window background (removes need for r_clear_outside()) and
