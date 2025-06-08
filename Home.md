@@ -1,8 +1,8 @@
-# Porting xpce to SDL and Cairo
+# Porting xpce to SDL + Cairo + Pango
 
 This wiki is not (yet) about XPCE in general.  It is about modernising XPCE.  The project addresses three issues
 
-  - __Portability__  Get rid of the fading X11 and Win32 GDI dependencies, replacing them by SDL3 for window and multimedia management and Cairo for 2D window content.  This will notably produce a __native version for MacOS cacao__, getting rid of the need for XQuartz.
+  - __Portability__  Get rid of the fading X11 and Win32 GDI dependencies, replacing them by SDL3 for window and multimedia management and Cairo for 2D window content using Pango for text rendering.  This will notably produce a __native version for MacOS Cocao + Quartz__, getting rid of the need for the XQuartz X11 server as dependency.
   - __Modern graphics__  Exploit Cairo for proper device independent rendering, transparency and matrix-based transformations (scale, rotate, sheer).
   - __Merge xpce-win__  Integrate `xpce-win`, currently a Win32+GDI (Windows) or Qt (MacOS, Linux) into XPCE.  This provides portability and reduces dependencies.  At the same time, it provides a more uniform environment for SWI-Prolog.
 
@@ -19,6 +19,6 @@ This is a significant project.   All help to make this work is welcome.
 
 ## Project details
 
-  - [[XPCE on SDL Cairo Outline]]
+  - [[XPCE on SDL+Cairo+Pango outline]]
   - [[TODO]]  Also has bugs.  Please extend.
-  - [[XPCE on SDL Cairo compatibility]]
+  - [[XPCE on SDL+Cairo+Pango compatibility]]
