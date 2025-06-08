@@ -78,9 +78,17 @@
 
 ## TODOs for XPCE next generation
 
-  - [ ] Implement class `terminal` and allow running a Prolog thread with
+  - [x] Implement class `epilog` and allow running a Prolog thread with
         I/O attached to it, replacing `swipl-win`.  Nicknamed _Epilog_
         See [[Replacing swipl‐win]]
+  - [ ] Introduce floats for dimensions.   This is required for sub-pixel rendering using logical coordinates.  SDL uses floats, Cairo doubles and Pango fixed points (1/1024pt).
+    - [x] Replace xpce Int type to represent a tagged float, loosing 1 bit mantisse.
+    - [x] Support this in the Prolog interface
+    - [ ] Rename `Int` to `Num`
+    - [ ] Introduce a new type.  `number` is already taken for an integer as an object.  Consider renaming that to `integer`.
+    - [ ] Re-introduce type `int` for values that need to be integer.
+    - [ ] Gradually change the `sdldraw.c` functions to use doubles and arithmetic inside graphical classes to use doubles.  Start with classes where it matters most
+      - [ ] arrow (avoid skewed arrows under non-90-degrees angles)
   - [ ] Replace Postscript generation by Cairo.
   - [ ] Add PDF generation based on Cairo
   - [ ] Add transparency for graphicals
