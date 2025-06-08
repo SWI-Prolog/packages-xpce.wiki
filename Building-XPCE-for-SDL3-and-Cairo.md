@@ -41,7 +41,7 @@ Fedora 42 is the main development environment.
 ### Dependencies
 
   - Fedora (42)
-    - `dnf install SDL3-devel SDL3_image-devel cairo-devel`pango-devel
+    - `dnf install SDL3-devel SDL3_image-devel cairo-devel pango-devel`
 
 ## MacOS
 
@@ -55,5 +55,5 @@ Compilation works on MacOS.  There are several problems
 ### Dependencies
 
   - Macports
-    - `port install SDL3 SDL3_image cairo`pango
+    - `port install SDL3 SDL3_image cairo pango`
 
