@@ -23,13 +23,16 @@ This project adds a class `terminal_image`, similar to `text_image` that provide
       - [ ] 256 color scheme
       - [ ] Direct color 
   - [ ] Implement a Prolog library to create a fully functional terminal
-    - [ ] Wrap into class `terminal`
+    - [ ] Wrap into class `epilog`
       - [x] Add scrolling
       - [x] Connect to a Prolog thread
       - [x] Add menu
       - [x] Allow multiple terminals (split horizontal/vertical)
-      - [ ] Proper history handling
+      - [x] Proper history handling
       - [ ] Deal with thread-local Prolog flags.
+   - [ ] Allow using Epilog as main console, such that we can use this as "App"/GUI application
+     - [ ] Add new executable (`swipl-win`) that starts Epilog
+     - [ ] Run initialization commands in the Epilog environment.
 
 ## Bugs/issues
 
