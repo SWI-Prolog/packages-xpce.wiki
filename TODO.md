@@ -88,7 +88,8 @@
     - [ ] Introduce a new type.  `number` is already taken for an integer as an object.  Consider renaming that to `integer`.
     - [ ] Re-introduce type `int` for values that need to be integer.
     - [ ] Gradually change the `sdldraw.c` functions to use doubles and arithmetic inside graphical classes to use doubles.  Start with classes where it matters most
-      - [ ] arrow (avoid skewed arrows under non-90-degrees angles)
+      - [x] arrow (avoid skewed arrows under non-90-degrees angles)
+      - [x] class `text_cursor` to make triangle neat on even-pitched fonts.
   - [ ] Replace Postscript generation by Cairo.
   - [ ] Add PDF generation based on Cairo
   - [ ] Add transparency for graphicals
