@@ -58,9 +58,9 @@
   - [ ] Close popup if pointer leaves the owning window and popup?
     - [ ] Allow for a delay?
   - [ ] Graphics
-	- [ ] Arc
+	- [x] Arc
     - [x] Arrow
-	  - [ ] Use cairo's subpixel scaling for better rendering of rotated arrows
+	  - [x] Use cairo's subpixel scaling for better rendering of rotated arrows
 	- [x] Ellipse
 	- [x] Bezier curve
       - [x] Now uses interpolated path.  Should use Cairo native
