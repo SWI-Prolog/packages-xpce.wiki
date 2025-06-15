@@ -31,8 +31,9 @@ This project adds a class `terminal_image`, similar to `text_image` that provide
       - [x] Proper history handling
       - [ ] Deal with thread-local Prolog flags.
    - [ ] Allow using Epilog as main console, such that we can use this as "App"/GUI application
+     - [x] Provide `swipl-win` substitude using `swipl -Depilog`
      - [ ] Add new executable (`swipl-win`) that starts Epilog
-     - [ ] Run initialization commands in the Epilog environment.
+     - [x] Run initialization commands in the Epilog environment.
 
 ## Bugs/issues
 
@@ -40,5 +41,7 @@ This project adds a class `terminal_image`, similar to `text_image` that provide
   - [x] `cls/0` often leads to assertion error
   - [x] Handle `\e[<n>@` to insert `<n>` spaces at the current location.  Needed for libedit insert.
   - [x] `less` quit does not properly clean screen
-  - [ ] `top` display top is garbage. 
+    - [ ] Support mouse events
+  - [ ] `shell(top)` does not work properly yet. 
   - [x] Trackpad scrolling seems broken.
+  - [ ] Double-width characters such as emoji are not handled property.
