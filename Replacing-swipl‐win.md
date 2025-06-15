@@ -41,4 +41,4 @@ This project adds a class `terminal_image`, similar to `text_image` that provide
   - [x] Handle `\e[<n>@` to insert `<n>` spaces at the current location.  Needed for libedit insert.
   - [x] `less` quit does not properly clean screen
   - [ ] `top` display top is garbage. 
-  - [ ] Trackpad scrolling seems broken.
+  - [x] Trackpad scrolling seems broken.
