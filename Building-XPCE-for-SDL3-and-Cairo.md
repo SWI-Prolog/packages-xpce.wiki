@@ -38,10 +38,22 @@ ninja
 
 Fedora 42 is the main development environment.
 
-### Dependencies
+### Dependencies for linux distros with SDL3
 
   - Fedora (42)
     - `dnf install SDL3-devel SDL3_image-devel cairo-devel pango-devel`
+
+### Porting to linux distros __without__ SDL3
+
+According to ChatGPT, `sdl3-headers` may allow us to compile against SDL2.
+
+```
+find_package(SDL3 REQUIRED COMPONENTS Headers)
+target_link_libraries(my_app PUBLIC SDL3::Headers)
+```
+
+  - [ ] Try this route
+  - [ ] Find list of distros that support this.
 
 ## MacOS
 
@@ -56,4 +68,12 @@ Compilation works on MacOS.  There are several problems
 
   - Macports
     - `port install SDL3 SDL3_image cairo pango`
+
+## Windows
+
+MinGW64 provides packages for SDL3, Cairo and Pango, both static and dynamic.  Note that XPCE no longer supports 32 bit platforms due to the switch to doubles as primary representation for numbers.
+
+  - [ ] Build XPCE for Windows
+    - [ ] Replace POSIX Pty by Windows pseudo consoles
+    - [ ] Replace poll()-based I/O stream handling
 
