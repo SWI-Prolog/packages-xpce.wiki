@@ -85,12 +85,16 @@
     - [x] Replace xpce Int type to represent a tagged float, loosing 1 bit mantisse.
     - [x] Support this in the Prolog interface
     - [ ] Rename `Int` to `Num`
-    - [ ] Introduce a new type.  `number` is already taken for an integer as an object.  Consider renaming that to `integer`.
+    - [ ] Introduce type `num` for the new non-object numeric type.
     - [ ] Re-introduce type `int` for values that need to be integer.
+    - [ ] Modify class `number` to be the class equivalent of `num'.
+    - [ ] Make class `real` and deprecated subclass of class `number`.
+    - [ ] Replace most use of the `real` type with `num`.
     - [ ] Gradually change the `sdldraw.c` functions to use doubles and arithmetic inside graphical classes to use doubles.  Start with classes where it matters most
       - [x] arrow (avoid skewed arrows under non-90-degrees angles)
       - [x] class `text_cursor` to make triangle neat on even-pitched fonts.
   - [ ] Add automatic theme selection.  See `SDL_GetSystemTheme()`
+  - [ ] Use Pango font metrics to replace `UNDERLINE_PEN` and `UNDERLINE_SEP`.
   - [ ] Replace Postscript generation by Cairo.
   - [ ] Add PDF generation based on Cairo
   - [ ] Add transparency for graphicals
