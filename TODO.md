@@ -72,7 +72,7 @@
 	all windows and lines between the sub tiles.
 	- [x] Clean windows and remove r_clear_outside()
 	- [ ] Paint frame background as border and areas between tiles, indicating which can be resized.
-  - [ ] Use SDL_SetAppMetadata() and friends before SDL_init()
+  - [x] Use SDL_SetAppMetadata() and friends before SDL_init()
   - [x] Reimplement in_pce_thread() using SDLs primitives for that.  See sdl.c,
         `sdl_send()`
 
