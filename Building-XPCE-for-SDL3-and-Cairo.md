@@ -73,7 +73,36 @@ Compilation works on MacOS.  There are several problems
 
 MinGW64 provides packages for SDL3, Cairo and Pango, both static and dynamic.  Note that XPCE no longer supports 32 bit platforms due to the switch to doubles as primary representation for numbers.
 
-  - [ ] Build XPCE for Windows
-    - [ ] Replace POSIX Pty by Windows pseudo consoles
-    - [ ] Replace poll()-based I/O stream handling
+### Plan
 
+  - [ ] Build XPCE for Windows
+    - [x] Create build environment.  See https://github.com/SWI-Prolog/docker-swipl-build-mingw
+    - [x] Use a [modified version of libedit](https://github.com/SWI-Prolog/winlibedit) to provide commandline editing
+    - [x] Make xpce basics work
+    - [ ] Replace poll()-based I/O stream multiplexing
+      - [x] Wait on console.  Note that this can only work in raw mode and using ReadConsoleInput() as now done using the modified libedit commandline editor.
+      - [x] Wait on pipes.  We need that to communicate with the Prolog threads running inside Epilog.  This is now based on named pipes using overlapped I/O.
+      - [ ] Wait on sockets.
+    - [ ] Replace POSIX Pty by Windows pseudo consoles
+      - [x] Works when attaching a _process_ to the console.
+      - [ ] It seems we cannot connect a thread to the PseudoConsole :cry: So, it seems we must
+        - [ ] Use pipes.  That is ok as we already have these for the PseudoConsole code.
+        - [ ] Connect a Prolog thread to the other side of these pipes.
+        - [ ] Wrap libedit into this picture.   This requires
+          - [ ] Make libedit read from a pipe
+          - [x] Writing is probably unaffected as it uses `WriteFile()` to a `HANDLE` already
+          - [ ] Sync window size notion using some alternate communication.
+        - [ ] Change `shell/1`, and `create_process/3` to create a PseudoConsole for the new process when running inside Epilog.
+     - [ ] Checkout static linking to SDL+Cairo+Pango.
+
+### Build instructions
+
+Building currently only works using cross-compilation on Linux using a Docker build environment.
+
+  - Clone https://github.com/SWI-Prolog/docker-swipl-build-mingw and build the Docker image
+  - Build using the instructions there as normal.  All dependencies are now in the Docker image.
+  - At some point the build fails due to DLLs not copied to the project.   I do not yet know which are required so, copy all DLLs and restart the build.
+
+       `cp $MINGW64_ROOT/bin/*.dll src`
+
+    
