@@ -86,10 +86,10 @@ MinGW64 provides packages for SDL3, Cairo and Pango, both static and dynamic.  N
     - [ ] Replace POSIX Pty by Windows pseudo consoles
       - [x] Works when attaching a _process_ to the console.
       - [ ] It seems we cannot connect a thread to the PseudoConsole :cry: So, it seems we must
-        - [ ] Use pipes.  That is ok as we already have these for the PseudoConsole code.
-        - [ ] Connect a Prolog thread to the other side of these pipes.
+        - [x] Use pipes.  That is ok as we already have these for the PseudoConsole code.
+        - [x] Connect a Prolog thread to the other side of these pipes.
         - [ ] Wrap libedit into this picture.   This requires
-          - [ ] Make libedit read from a pipe
+          - [x] Make libedit read from a pipe
           - [x] Writing is probably unaffected as it uses `WriteFile()` to a `HANDLE` already
           - [ ] Sync window size notion using some alternate communication.
         - [ ] Change `shell/1`, and `create_process/3` to create a PseudoConsole for the new process when running inside Epilog.
