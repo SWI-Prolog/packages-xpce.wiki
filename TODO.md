@@ -119,6 +119,7 @@
   - [ ] Select tool of visual hierarchy does not handle cursor well.
   - [ ] Visual hierarchy finding sub-graphicals seems buggy.
   - [x] Gui tracer on test_chat/0: jump over sentence/5 messes up the stack view.
+  - [ ] Handle double-width characters in Epilog.  One option might be to fill two cells.  First with the real char and the one after with a special char value, e.g., `-1`.  That would keep wrapping work as it should.
 
 ### Windows port bugs
 
