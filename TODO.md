@@ -120,6 +120,12 @@
   - [ ] Visual hierarchy finding sub-graphicals seems buggy.
   - [x] Gui tracer on test_chat/0: jump over sentence/5 messes up the stack view.
 
+### Windows port bugs
+
+  - [ ] Repaint is often incomplete, requires some interaction with the window to complete painting.
+  - [ ] Epilog window does not go to start of line after entering a query.
+  - [ ] Unicode `> 0xffff` does not work at all. 
+
 ## Testing
 
   - Test X11: `SDL_VIDEODRIVER=x11 src/swipl gr.pl`. Seems to work
