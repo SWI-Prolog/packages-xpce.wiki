@@ -123,8 +123,8 @@
 
 ### Windows port bugs
 
-  - [ ] Repaint is often incomplete, requires some interaction with the window to complete painting.
-  - [ ] Epilog window does not go to start of line after entering a query.
+  - [x] Repaint is often incomplete, requires some interaction with the window to complete painting.
+  - [x] Epilog window does not go to start of line after entering a query.
   - [ ] Unicode `> 0xffff` does not work at all. 
 
 ## Testing
