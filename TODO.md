@@ -75,6 +75,8 @@
   - [x] Use SDL_SetAppMetadata() and friends before SDL_init()
   - [x] Reimplement in_pce_thread() using SDLs primitives for that.  See sdl.c,
         `sdl_send()`
+  - [ ] Implement creating cursors from images.
+  - [ ] Implement receiving drop events.
 
 ## TODOs for XPCE next generation
 
