@@ -119,17 +119,17 @@
   - [x] GUI debugger variable window toggle of pin bitmap does not clear.
   - [x] PceDraw menus are white.  Somehow the converted .png does not draw transparent.
   - [ ] Select tool of visual hierarchy does not handle cursor well.
-  - [ ] Visual hierarchy finding sub-graphicals seems buggy.
+  - [x] Visual hierarchy finding sub-graphicals seems buggy.
   - [x] Gui tracer on test_chat/0: jump over sentence/5 messes up the stack view.
   - [ ] Handle double-width characters in Epilog.  One option might be to fill two cells.  First with the real char and the one after with a special char value, e.g., `-1`.  That would keep wrapping work as it should.
-  - [ ] xpce colour demo does not work properly
+  - [x] xpce colour demo does not work properly
   - [x] `gxref/0` does not work properly.
     - [x] Popups do now show
     - [x] Drag and drop does not work.  Does SDL support that?
 
 ### Windows port bugs
 
-  - [x] Repaint is often incomplete, requires some interaction with the window to complete painting.
+  - [x] Repaint in Epilog windows is sometimes incomplete, requires some interaction with the window to complete painting.
   - [x] Epilog window does not go to start of line after entering a query.
   - [ ] Unicode `> 0xffff` support
     - [x] Displaying `text` objects to respect UTF-16.
