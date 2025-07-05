@@ -131,7 +131,11 @@
 
   - [x] Repaint is often incomplete, requires some interaction with the window to complete painting.
   - [x] Epilog window does not go to start of line after entering a query.
-  - [ ] Unicode `> 0xffff` does not work at all. 
+  - [ ] Unicode `> 0xffff` support
+    - [x] Displaying `text` objects to respect UTF-16.
+    - [ ] Class `text_image` (editor).  Probably use `uint32_t` for character array
+    - [x] Class `terminal_image` (Epilog) uses own defined `uchar_t`.
+    - [ ] Use `uchar_t` for wide PceString?  
 
 ## Testing
 
