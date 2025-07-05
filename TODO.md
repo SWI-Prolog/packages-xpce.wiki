@@ -75,8 +75,8 @@
   - [x] Use SDL_SetAppMetadata() and friends before SDL_init()
   - [x] Reimplement in_pce_thread() using SDLs primitives for that.  See sdl.c,
         `sdl_send()`
-  - [ ] Implement creating cursors from images.
-  - [ ] Implement receiving drop events.
+  - [x] Implement creating cursors from images.
+  - [ ] Implement receiving drop events from other applications.   Generates an `SDL_DropEvent` event.  See https://wiki.libsdl.org/SDL3/SDL_DropEvent
 
 ## TODOs for XPCE next generation
 
@@ -123,9 +123,9 @@
   - [x] Gui tracer on test_chat/0: jump over sentence/5 messes up the stack view.
   - [ ] Handle double-width characters in Epilog.  One option might be to fill two cells.  First with the real char and the one after with a special char value, e.g., `-1`.  That would keep wrapping work as it should.
   - [ ] xpce colour demo does not work properly
-  - [ ] `gxref/0` does not work properly.
-    - [ ] Popups do now show
-    - [ ] Drag and drop does not work.  Does SDL support that?
+  - [x] `gxref/0` does not work properly.
+    - [x] Popups do now show
+    - [x] Drag and drop does not work.  Does SDL support that?
 
 ### Windows port bugs
 
