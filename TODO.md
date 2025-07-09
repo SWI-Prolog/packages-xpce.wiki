@@ -137,6 +137,13 @@
     - [x] Class `terminal_image` (Epilog) uses own defined `uchar_t`.
     - [ ] Use `uchar_t` for wide PceString?  
 
+### MacOS issues
+
+  - [ ] Set `TERM` to `xterm` in bundle.  Possibly on all platforms for Epilog.
+  - [ ] For the bundle
+    - [ ] Set initial working directory to ~/Documents/Prolog
+    - [ ] Save and restore working directory in an XDG file
+
 ## Testing
 
   - Test X11: `SDL_VIDEODRIVER=x11 src/swipl gr.pl`. Seems to work
