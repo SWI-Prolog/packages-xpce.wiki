@@ -140,10 +140,10 @@
 
 ### MacOS issues
 
-  - [ ] Set `TERM` to `xterm` in bundle.  Possibly on all platforms for Epilog.
-  - [ ] For the bundle
-    - [ ] Set initial working directory to ~/Documents/Prolog
-    - [ ] Save and restore working directory in an XDG file
+  - [x] Set `TERM` to `xterm` in bundle.  Possibly on all platforms for Epilog.
+  - [x] For the bundle
+    - [x] Set initial working directory to ~/Documents/Prolog
+    - [x] Save and restore working directory in an XDG file
 
 ## Testing
 
