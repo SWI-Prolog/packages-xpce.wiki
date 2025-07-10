@@ -96,6 +96,7 @@
       - [x] arrow (avoid skewed arrows under non-90-degrees angles)
       - [x] class `text_cursor` to make triangle neat on even-pitched fonts.
   - [ ] Add automatic theme selection.  See `SDL_GetSystemTheme()`
+    - [x] Added `display<-system_theme`.
   - [ ] Use Pango font metrics to replace `UNDERLINE_PEN` and `UNDERLINE_SEP`.
   - [ ] Replace Postscript generation by Cairo.
   - [ ] Add PDF generation based on Cairo
