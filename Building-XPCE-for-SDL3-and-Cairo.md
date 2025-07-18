@@ -2,7 +2,7 @@ General
 
   - Checkout the packages/xpce directory of the Prolog tree to the branch `sdl`
   - Install the dependencies, notably SDL3 and Cairo
-  - Configure using `cmake -DSDL=ON ...`
+  - Configure using `cmake -DEPILOG=ON ...`
 
 Using the default setup, thus should work for first installation:
 
@@ -13,8 +13,8 @@ git submodule update --init
 cd packages/xpce
 git checkout sdl
 cd ../..
-mkdir build.sdl
-cd build.sdl
+mkdir build.epilog
+cd build.epilog
 ../scripts/configure
 ninja
 ```
@@ -28,7 +28,7 @@ git submodule update
 git packages/xpce
 git checkout sdl
 git pull
-cd ../../build.sdl
+cd ../../build.epilog
 ninja
 ```
 
@@ -63,6 +63,8 @@ Compilation works on MacOS.  There are several problems
   - [x] The terminal content writes over the scrollbar
   - [x] The fonts look rather rough.
   - [ ] Color glyphs such as emoji are not yet supported.  Cairo does not seem to support these using Quartz as backend.
+    - This holds for the Macports dependencies
+    - Color glyphs work fine using the self-compiled dependencies (see `scripts/macos-deps.sh`)
 
 ### Dependencies
 
@@ -88,10 +90,10 @@ MinGW64 provides packages for SDL3, Cairo and Pango, both static and dynamic.  N
       - [ ] It seems we cannot connect a thread to the PseudoConsole :cry: So, it seems we must
         - [x] Use pipes.  That is ok as we already have these for the PseudoConsole code.
         - [x] Connect a Prolog thread to the other side of these pipes.
-        - [ ] Wrap libedit into this picture.   This requires
+        - [x] Wrap libedit into this picture.   This requires
           - [x] Make libedit read from a pipe
           - [x] Writing is probably unaffected as it uses `WriteFile()` to a `HANDLE` already
-          - [ ] Sync window size notion using some alternate communication.
+          - [x] Sync window size notion using some alternate communication.
         - [ ] Change `shell/1`, and `create_process/3` to create a PseudoConsole for the new process when running inside Epilog.
      - [ ] Checkout static linking to SDL+Cairo+Pango.
 
