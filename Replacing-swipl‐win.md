@@ -15,7 +15,7 @@ This project adds a class `terminal_image`, similar to `text_image` that provide
     - [x] Basic terminal rendering
     - [x] Map events to terminal actions
     - [x] Implement client interaction using POSIX pseudo terminal (PTY)
-    - [ ] How to deal with Windows?
+    - [x] How to deal with Windows?
     - [ ] Implement ANSI terminal handling
       - [x] Basic sequences
       - [x] Bold and underline
@@ -30,9 +30,9 @@ This project adds a class `terminal_image`, similar to `text_image` that provide
       - [x] Allow multiple terminals (split horizontal/vertical)
       - [x] Proper history handling
       - [ ] Deal with thread-local Prolog flags.
-   - [ ] Allow using Epilog as main console, such that we can use this as "App"/GUI application
+   - [x] Allow using Epilog as main console, such that we can use this as "App"/GUI application
      - [x] Provide `swipl-win` substitude using `swipl -Depilog`
-     - [ ] Add new executable (`swipl-win`) that starts Epilog
+     - [x] Add new executable (`swipl-win`) that starts Epilog
      - [x] Run initialization commands in the Epilog environment.
 
 ## Bugs/issues
