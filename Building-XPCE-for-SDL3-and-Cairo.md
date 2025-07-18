@@ -53,7 +53,7 @@ This implies finding backport packages for SDL3 and SDL3_image, creating these o
   - https://github.com/libsdl-org/SDL.git
   - https://github.com/libsdl-org/SDL_image
 
-For the _flatpak_ version, we compiled these using
+For the _flatpak_ version, we compiled these using the following version and options.  It is advised to try to latest available release tag first.
 
   - SDL
     - Tag: `release-3.2.18`
