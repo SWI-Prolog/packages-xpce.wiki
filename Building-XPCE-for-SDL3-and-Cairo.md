@@ -42,6 +42,9 @@ Fedora 42 is the main development environment.
 
   - Fedora (42)
     - `dnf install SDL3-devel SDL3_image-devel cairo-devel pango-devel`
+  - Debian based systems (Ubuntu, Mint, ...)
+    - `apt-get install libcairo2-dev libpango1.0-dev libedit-dev`
+    - Except for some bleeding edge distros, you have to build SDL3 and SDL3_image from source.
 
 ### Porting to linux distros __without__ SDL3
 
