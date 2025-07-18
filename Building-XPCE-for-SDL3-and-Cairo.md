@@ -45,15 +45,23 @@ Fedora 42 is the main development environment.
 
 ### Porting to linux distros __without__ SDL3
 
-According to ChatGPT, `sdl3-headers` may allow us to compile against SDL2.
+This implies finding backport packages for SDL3 and SDL3_image, creating these or building the dependencies from source.   The sources are at 
 
-```
-find_package(SDL3 REQUIRED COMPONENTS Headers)
-target_link_libraries(my_app PUBLIC SDL3::Headers)
-```
+  - https://github.com/libsdl-org/SDL.git
+  - https://github.com/libsdl-org/SDL_image
 
-  - [ ] Try this route
-  - [ ] Find list of distros that support this.
+For the _flatpak_ version, we compiled these using
+
+  - SDL
+    - Tag: `release-3.2.18`
+    - `cmake -S . -B build -DSDL_TEST=OFF -DSDL_SHARED=ON -DCMAKE_BUILD_TYPE=Release -G ninja`
+    - `cmake --build build --parallel`
+    - `cmake --install build`
+  - SDL_image
+    - Tag: `release-3.2.4`
+    - `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DSDLIMAGE_BACKEND_IMAGEIO=ON -DSDLIMAGE_BACKEND_STB=ON -DSDLIMAGE_JPG=ON -DSDLIMAGE_PNG=ON -DSDLIMAGE_WEBP=OFF -G ninja`
+    - `cmake --build build --parallel`
+    - `cmake --install build`
 
 ## MacOS
 
