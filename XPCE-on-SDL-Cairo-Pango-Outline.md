@@ -18,6 +18,6 @@ The original plan was to make a 3rd backend implementation based on SDL3+Cairo+P
   - [x] Class `colour_map` will be removed.  It is still unsure what will happen to class `colour`.  As all colours are 32-bit RBGA tuples, as class is not strictly needed any more.  On the other hand, it allows for naming colours and doing some transformations to the colour space.
   - [x] Class `colour` changes RGB values from 16 bit to 8 bit and adds an _Alpha_ channel (RGBA).
   - [ ] Multiple monitors will probably be represented by instances of class `display`, removing class `monitor`.  Before, a `display` represented an X11 display connection that could manage multiple monitors as sub-areas of a big virtual screen.  That notion is gone in SDL.
-  - [z] Get rid of `swipl-win` by adding a class `terminal` to xpce, probably based on the `swipl-win.exe` source, ported to SDL3+Cairo.
+  - [x] Get rid of `swipl-win` by adding a class `terminal` to xpce, probably based on the `swipl-win.exe` source, ported to SDL3+Cairo.
     - [x] Implement the terminal, now called _Epilog_
     - [x] Make Epilog work as primary console
