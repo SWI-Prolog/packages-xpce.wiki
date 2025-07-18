@@ -114,7 +114,6 @@ Building currently only works using cross-compilation on Linux using a Docker bu
 
   - Clone https://github.com/SWI-Prolog/docker-swipl-build-mingw and build the Docker image
   - Build using the instructions there as normal.  All dependencies are now in the Docker image.
-  - At some point the build fails due to DLLs not copied to the project.   I do not yet know which are required so, copy all DLLs and restart the build.
 
        `cp $MINGW64_ROOT/bin/*.dll src`
 
