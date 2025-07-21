@@ -2,10 +2,9 @@
 
 ## Design Issues
 
-  - [ ] E.g., the tree images of `nav` should use foreground and
+  - [x] E.g., the tree images of `nav` should use foreground and
     background colour.   Think about dark theme!
-	- [ ] Introduce bitmaps after all?
-	- [ ] Provide themed images.
+	- [x] Support `kind<-bitmap`.  This maps black pixels to the foreground and white pixels to the background.
   - [x] How can we deal with grabbing the mouse?
     - Wayland grabs the pointer in a down/drag/up sequence.
 	  - [x] Forward to initial window
@@ -29,8 +28,8 @@
   - [x] How to deal with waiting for sockets, etc.
     - [x] Have a thread waiting for them and send a user event?
   - [ ] How to introduce transparency?   At the device/graphical level? Alternatively, at the colour level.
+    - [x] Class colour now support RGBA.   We probably still will introduce the alpha channel at other places.
   - [ ] Fill with images?
-  - [ ] Create coloured images from monochrome ones?
   - [ ] Work around SDL _main thread_ issues.  Windows can only be created in the
         thread that called `SDL_Init()`.  But, right now, it seems we can no longer
 	call `SDL_Init()` from a background thread.  Possibly we can initialize the
