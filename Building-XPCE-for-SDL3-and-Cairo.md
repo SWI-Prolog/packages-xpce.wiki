@@ -81,6 +81,8 @@ Compilation works on MacOS.  There are several problems
 
   - Macports
     - `port install SDL3 SDL3_image cairo pango`
+  - Homebrew
+    - `brew install sdl3 sdl3_image cairo pango libedit pkgconf`
 
 ## Windows
 
