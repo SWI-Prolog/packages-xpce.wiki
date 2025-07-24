@@ -60,12 +60,12 @@ For the _flatpak_ version, we compiled these using the following version and opt
 
   - SDL
     - Tag: `release-3.2.18`
-    - `cmake -S . -B build -DSDL_TEST=OFF -DSDL_SHARED=ON -DCMAKE_BUILD_TYPE=Release -G ninja`
+    - `cmake -S . -B build -DSDL_TEST=OFF -DSDL_SHARED=ON -DCMAKE_BUILD_TYPE=Release -G Ninja`
     - `cmake --build build --parallel`
     - `cmake --install build`
   - SDL_image
     - Tag: `release-3.2.4`
-    - `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DSDLIMAGE_BACKEND_IMAGEIO=ON -DSDLIMAGE_BACKEND_STB=ON -DSDLIMAGE_JPG=ON -DSDLIMAGE_PNG=ON -DSDLIMAGE_WEBP=OFF -G ninja`
+    - `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DSDLIMAGE_BACKEND_IMAGEIO=ON -DSDLIMAGE_BACKEND_STB=ON -DSDLIMAGE_JPG=ON -DSDLIMAGE_PNG=ON -DSDLIMAGE_WEBP=OFF -G Ninja`
     - `cmake --build build --parallel`
     - `cmake --install build`
 
