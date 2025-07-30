@@ -89,8 +89,8 @@
   - [ ] Introduce floats for dimensions.   This is required for sub-pixel rendering using logical coordinates.  SDL uses floats, Cairo doubles and Pango fixed points (1/1024pt).
     - [x] Replace xpce Int type to represent a tagged float, loosing 1 bit mantisse.
     - [x] Support this in the Prolog interface
-    - [ ] Rename `Int` to `Num`
-    - [ ] Introduce type `num` for the new non-object numeric type.
+    - [x] Introduce C `Num` type as synonym for `Int`
+    - [x] Introduce type `num` for the new non-object numeric type.
     - [ ] Re-introduce type `int` for values that need to be integer.
     - [ ] Modify class `number` to be the class equivalent of `num'.
     - [ ] Make class `real` and deprecated subclass of class `number`.
