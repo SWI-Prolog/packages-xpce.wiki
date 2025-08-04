@@ -1,36 +1,8 @@
 General
 
-  - Checkout the packages/xpce directory of the Prolog tree to the branch `sdl`
-  - Install the dependencies, notably SDL3 and Cairo
-  - Configure using `cmake -DEPILOG=ON ...`
-
-Using the default setup, thus should work for first installation:
-
-```
-git clone https://github.com/SWI-Prolog/swipl-devel.git
-cd swipl-devel
-git submodule update --init
-cd packages/xpce
-git checkout sdl
-cd ../..
-mkdir build.epilog
-cd build.epilog
-../scripts/configure
-ninja
-```
-
-To __update__
-
-```
-cd /path/to/swipl-devel
-git pull
-git submodule update
-git packages/xpce
-git checkout sdl
-git pull
-cd ../../build.epilog
-ninja
-```
+  - This version is the only supported route for SWI-Prolog 9.3.27 and later
+  - Install the dependencies, notably SDL3, Cairo and Pango
+  - As of SWI-Prolog 9.3.27, the general build instructions apply again.
 
 # Platform notes
 
@@ -69,13 +41,12 @@ For the _flatpak_ version, we compiled these using the following version and opt
     - `cmake --build build --parallel`
     - `cmake --install build`
 
+Finally, run `sudo ldconfig` to make sure the new libraries can be found.
+
 ## MacOS
 
-Compilation works on MacOS.  There are several problems
+Compilation on MacOS works normally.
 
-  - [x] Resizing the _epilog_ terminal terminal sometimes causes memory errors.  This is a bit weird as the Fedora version passes with ASAN enabled.
-  - [x] The terminal content writes over the scrollbar
-  - [x] The fonts look rather rough.
   - [ ] Color glyphs such as emoji are not yet supported.  Cairo does not seem to support these using Quartz as backend.
     - This holds for the Macports dependencies
     - Color glyphs work fine using the self-compiled dependencies (see `scripts/macos-deps.sh`)
@@ -91,35 +62,9 @@ Compilation works on MacOS.  There are several problems
 
 MinGW64 provides packages for SDL3, Cairo and Pango, both static and dynamic.  Note that XPCE no longer supports 32 bit platforms due to the switch to doubles as primary representation for numbers.
 
-### Plan
-
-  - [ ] Build XPCE for Windows
-    - [x] Create build environment.  See https://github.com/SWI-Prolog/docker-swipl-build-mingw
-    - [x] Use a [modified version of libedit](https://github.com/SWI-Prolog/winlibedit) to provide commandline editing
-    - [x] Make xpce basics work
-    - [ ] Replace poll()-based I/O stream multiplexing
-      - [x] Wait on console.  Note that this can only work in raw mode and using ReadConsoleInput() as now done using the modified libedit commandline editor.
-      - [x] Wait on pipes.  We need that to communicate with the Prolog threads running inside Epilog.  This is now based on named pipes using overlapped I/O.
-      - [ ] Wait on sockets.
-    - [ ] Replace POSIX Pty by Windows pseudo consoles
-      - [x] Works when attaching a _process_ to the console.
-      - [ ] It seems we cannot connect a thread to the PseudoConsole :cry: So, it seems we must
-        - [x] Use pipes.  That is ok as we already have these for the PseudoConsole code.
-        - [x] Connect a Prolog thread to the other side of these pipes.
-        - [x] Wrap libedit into this picture.   This requires
-          - [x] Make libedit read from a pipe
-          - [x] Writing is probably unaffected as it uses `WriteFile()` to a `HANDLE` already
-          - [x] Sync window size notion using some alternate communication.
-        - [ ] Change `shell/1`, and `create_process/3` to create a PseudoConsole for the new process when running inside Epilog.
-     - [ ] Checkout static linking to SDL+Cairo+Pango.
-
 ### Build instructions
 
 Building currently only works using cross-compilation on Linux using a Docker build environment.
 
   - Clone https://github.com/SWI-Prolog/docker-swipl-build-mingw and build the Docker image
-  - Build using the instructions there as normal.  All dependencies are now in the Docker image.
-
-       `cp $MINGW64_ROOT/bin/*.dll src`
-
-    
+  - Build using the instructions there as normal. 
