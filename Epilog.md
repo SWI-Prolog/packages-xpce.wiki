@@ -39,6 +39,19 @@ general not _clickable_.
    (e.g., append/3) lists (clickable) locations where the predicate is
    defined and where it is called.
 
+### The Epilog terminal
+
+The Epilog terminal handles most ANSI and other escape sequences that
+are commonly supported on modern terminals.  It always operates using
+UTF-8 character encoding, supporting the full Unicode character set.
+On non-Windows systems, it uses a pty (_Pseudo Terminal_) to connect
+the Prolog thread I/O to the terminal.  This implies that programs
+executed using shell/1 function normally.  On Windows it uses pipes to
+realise the communication between the Prolog thread and the Epilog
+console.  As a result, the I/O of processes started inside the Windows
+version of an Epilog console is not connected to the Epilog console.
+
+
 ## Theme selection
 
 The development tools define two themes: `light` and `dark`.  If the
