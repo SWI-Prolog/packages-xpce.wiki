@@ -4,7 +4,7 @@ The graphical debugger can be started using `gtrace/0`, which
 otherwise acts the same as `trace/0` that invokes the command line
 debugger.  E.g.
 
-   ?- gtrace, my_goal.
+    ?- gtrace, my_goal.
 
 The debugger shows a window with three sub windows:
 
