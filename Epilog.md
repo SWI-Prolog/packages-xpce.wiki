@@ -34,7 +34,7 @@ general not _clickable_.
    on modules, predicate names, (long) constants, etc.  `TAB` extends
    to the next _choice_.  Using `TAB` `TAB` or `ESC-?` shows all
    still available alternatives.
- - `Ctrl-D` is end-of-file, also on Windows.  This termiGUInates the console
+ - `Ctrl-D` is end-of-file, also on Windows.  This terminates the console
    or `?- [user].` session.
  - Messages that are related to source locations are clickable links.
    Clicking these links calls `edit/1` to open the built-in editor or
