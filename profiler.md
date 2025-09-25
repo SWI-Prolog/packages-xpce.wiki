@@ -1,5 +1,11 @@
 # The SWI-Prolog execution profiler
 
+<div align="center">
+<img width="1357" alt="Profiler" src="https://github.com/user-attachments/assets/0f78050b-c016-4f06-89a0-f37789d6a73f" />
+<div><b>The SWI-Prolog execution profiler</b></div>
+</div>
+<br><br>
+
 The execution profiler may be used to find bottlenecks in your code.
 It is typically invoked using
 
