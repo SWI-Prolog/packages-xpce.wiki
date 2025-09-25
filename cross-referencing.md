@@ -1,5 +1,7 @@
 # The SWI-Prolog cross-referencing tool
 
+<img width="1387" height="1037" alt="image" src="https://github.com/user-attachments/assets/7688ea74-507e-4245-bddf-d95771c8913b" />
+
 The cross-referencing tool examines the _currently loaded_ program to
 figure out the call sites for predicates.  It does so using
 `library(prolog_xref)`, which is also used by [[PceEmacs]] to
