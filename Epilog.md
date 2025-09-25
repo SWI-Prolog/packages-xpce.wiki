@@ -1,5 +1,11 @@
 # Epilog: the SWI-Prolog console
 
+<div align="center">
+<img width="1089" alt="Epilog" src="https://github.com/user-attachments/assets/22dbbe1c-e24e-4483-a727-2d1d396860c7" />
+<div><b>Epilog after splitting the console</b></div>
+</div>
+
+
 ## Starting Epilog
 
 _Epilog_ provides the main application window if Prolog was started
