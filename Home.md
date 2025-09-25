@@ -6,10 +6,10 @@ XPCE is an object oriented system written in C that provides a rich set if built
   - [[PceEmacs]]: a GNU-Emacs clone written in XPCE+Prolog.
   - A graphical front-end for the Prolog [[debugger]].
   - The [[profiler]] analyses CPU or wall-time usage details on your program.
-  - The cross-referencing tool finds relations between source files.
-  - The navigator show files, their (loaded status) and defined predicates.
+  - The [[cross-referencing]] tool finds relations between source files.
+  - The [[navigator]] show files, their (loaded status) and defined predicates.
   - The [[thread]] monitor inspects running threads and their status.
-  - A viewer for debug messages.
+  - A viewer for [[debug messages]].
 
 ## Other topics on this wiki
 
