@@ -1,5 +1,11 @@
 # Showing debug messages
 
+<div align="center">
+<img width="1796" alt="Debug messages" src="https://github.com/user-attachments/assets/09e7ae44-5cfa-4b7f-9dcb-d5175037cd08" />
+<div><b>Showing debug messages, highlighting the HTTP redirect</b></div>
+</div>
+<br><br>
+
 The SWI-Prolog `library(debug)` provides `debug/3` for printing debug
 messages.  The signature is `debug(+Channel, +Format, +Args)`, where
 `Format` and `Args` are passed to `format/2`.  The `Channel` may be
