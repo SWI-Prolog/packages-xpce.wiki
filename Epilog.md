@@ -1,7 +1,7 @@
 # Epilog: the SWI-Prolog console
 
 <div align="center">
-<img width="1089" alt="Epilog" src="https://github.com/user-attachments/assets/22dbbe1c-e24e-4483-a727-2d1d396860c7" />
+<img width="800" alt="Epilog" src="https://github.com/user-attachments/assets/22dbbe1c-e24e-4483-a727-2d1d396860c7" />
 <div><b>Epilog after splitting the console</b></div>
 </div>
 
@@ -70,3 +70,8 @@ specified theme.  A user specified theme is a file loadable as
 `library(theme/<theme>)`.
 
     display.theme: <theme>
+
+The theme can also be controlled using the generic `-D<flag>=<value>`
+command line option of `swipl` and `swipl-win`, e.g.
+
+    swipl-win -Dtheme=dark
