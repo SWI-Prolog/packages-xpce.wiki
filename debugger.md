@@ -1,5 +1,11 @@
 # The SWI-Prolog graphical debugger
 
+<div align="center">
+<img width="1370" alt="The SWI-Prolog debugger" src="https://github.com/user-attachments/assets/0418fc21-296b-4374-aefd-ae73293df81d" />
+<div><b>The debugger showing that <code>in_slot/6</code> succeeded with a choice point</b></div>
+</div>
+<br><br>
+
 The graphical debugger can be started using `gtrace/0`, which
 otherwise acts the same as `trace/0` that invokes the command line
 debugger.  E.g.
