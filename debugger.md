@@ -65,3 +65,11 @@ at specific locations in several ways
   - Finally, you may edit the source and add a call to `gtrace/0` anywhere
     you want.  You can also use ``(Cond -> gtrace ; true)`` to trap the
 	debugger if _Cond_ succeeds.
+
+## Showing details for bindings
+
+<div align="center">
+<img width="846" alt="image" src="https://github.com/user-attachments/assets/f071f869-c6a3-405c-870c-7796995386cd" />
+<div><b>Show details on a binding</b></div>
+</div>
+<br><br>
