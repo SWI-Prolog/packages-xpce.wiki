@@ -17,7 +17,7 @@ The debugger shows a window with three sub windows:
   - An instance of [[PceEmacs]] showing the source location
   - The __Bindings__ window shows the variable bindings for the
     current clause.  Using a _context menu_, individual bindings
-	may be copied or examined in a dedicated window.
+	may be copied or examined in a dedicated window.  See below.
   - The __Call stack__ window shows the call stack as well as the
     open _choice points_.  The frames may be clicked, causing the
 	source view and bindings view to show the execution context.
@@ -68,8 +68,18 @@ at specific locations in several ways
 
 ## Showing details for bindings
 
+The top-left sub-window labelled __Bindings__ shows the the variable
+bindings for the current clause.  Using a _context menu_, individual
+bindings may be copied or examined in a dedicated window.  This window
+is shown below.
+
 <div align="center">
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/f071f869-c6a3-405c-870c-7796995386cd" />
 <div><b>Show details on a binding</b></div>
 </div>
 <br><br>
+
+By default, selecting a new binding _updates_ this window. Using the
+top-left _pin_, the window may be pinned and a new binding create a
+new window, allowing you to compare terms.  The top menus allow selecting
+various _write options_
