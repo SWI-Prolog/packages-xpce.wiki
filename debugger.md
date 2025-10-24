@@ -69,7 +69,7 @@ at specific locations in several ways
 ## Showing details for bindings
 
 <div align="center">
-<img width="846" alt="image" src="https://github.com/user-attachments/assets/f071f869-c6a3-405c-870c-7796995386cd" />
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/f071f869-c6a3-405c-870c-7796995386cd" />
 <div><b>Show details on a binding</b></div>
 </div>
 <br><br>
