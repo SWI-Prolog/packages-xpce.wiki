@@ -71,7 +71,8 @@ at specific locations in several ways
 The top-left sub-window labelled __Bindings__ shows the the variable
 bindings for the current clause.  Using a _context menu_, individual
 bindings may be copied or examined in a dedicated window.  This window
-is shown below.
+is shown below.  If uses [print_term/2](https://www.swi-prolog.org/pldoc/doc_for?object=prolog_pretty_print%3Aprint_term/2)
+to pretty print the term.
 
 <div align="center">
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/f071f869-c6a3-405c-870c-7796995386cd" />
