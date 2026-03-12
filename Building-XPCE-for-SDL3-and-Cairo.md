@@ -45,11 +45,7 @@ Finally, run `sudo ldconfig` to make sure the new libraries can be found.
 
 ## MacOS
 
-Compilation on MacOS works normally.
-
-  - [ ] Color glyphs such as emoji are not yet supported.  Cairo does not seem to support these using Quartz as backend.
-    - This holds for the Macports dependencies
-    - Color glyphs work fine using the self-compiled dependencies (see `scripts/macos-deps.sh`)
+Compilation on MacOS works normally using Macports or Homebrew dependencies:
 
 ### Dependencies
 
