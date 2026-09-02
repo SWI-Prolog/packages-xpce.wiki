@@ -1,10 +1,11 @@
 # Epilog: the SWI-Prolog console
 
 <div align="center">
-<img width="800" alt="Epilog" src="https://github.com/user-attachments/assets/22dbbe1c-e24e-4483-a727-2d1d396860c7" />
-<div><b>Epilog after splitting the console</b></div>
+<img width="800" alt="SWI-Prolog console" src="https://github.com/user-attachments/assets/d7d2cce1-3348-4ce6-a6bb-28b9af1fb083" />
+<div><b>Epilog after splitting the console</b><br>
+The top window shows an ongoing trace.  Goals are links that can be activated using Ctrl-left-click.  They link to the <em>call site</em>.  The bottom-left window runs <code>?- help(append).</code> and the bottom-right window runs <code>shell</code>.  Screenshot on Fedora Linux using the GNOME desktop.
 </div>
-
+</div>
 
 ## Starting Epilog
 
@@ -30,14 +31,14 @@ for managing the SWI-Prolog environment as well as a _context menu_
 the OS terminal except that links to locations in Prolog files are in
 general not _clickable_.
 
- - `TAB` completes on files and _atoms_.   This provides completion
+ - `TAB` completes on files, _atoms_, _variables_ and _toplevel variables_ ($Var).   This provides completion
    on modules, predicate names, (long) constants, etc.  `TAB` extends
    to the next _choice_.  Using `TAB` `TAB` or `ESC-?` shows all
    still available alternatives.
  - `Ctrl-D` is end-of-file, also on Windows.  This terminates the console
    or `?- [user].` session.
  - Messages that are related to source locations are clickable links.
-   Clicking these links calls `edit/1` to open the built-in editor or
+   Ctrl-left-click these links calls `edit/1` to open the built-in editor or
    user configured editor.
  - `ls/0` lists files.  `.pl` files are links that may be edited by
    clicking or compiled using the context menu.
@@ -47,15 +48,35 @@ general not _clickable_.
 
 ### The Epilog terminal
 
-The Epilog terminal handles most ANSI and other escape sequences that
-are commonly supported on modern terminals.  It always operates using
-UTF-8 character encoding, supporting the full Unicode character set.
-On non-Windows systems, it uses a pty (_Pseudo Terminal_) to connect
-the Prolog thread I/O to the terminal.  This implies that programs
-executed using shell/1 function normally.  On Windows it uses pipes to
-realise the communication between the Prolog thread and the Epilog
-console.  As a result, the I/O of processes started inside the Windows
-version of an Epilog console is not connected to the Epilog console.
+The Epilog terminal implements the full `xterm-256color` profile.  This allows Prolog to exploit terminal based styling both in Epilog and when running on an external modern terminal.  Epilog notably implements OSC 8 escapes that allow for embedded links and OSC 133 semantic marks that allow distinguishing the prompt, user input and process (Prolog) output.  The terminal always operates using UTF-8 character encoding, supporting the full Unicode character set. On non-Windows systems, it uses a pty (_Pseudo Terminal_) to connect the Prolog thread I/O to the terminal.  This implies that programs executed using shell/1 function normally.  On Windows it uses named pipes to realise the communication between the Prolog thread and the Epilog console.  Both shell/0,1 and process_create/3 exploit an API that causes Epilog under Windows to use Window the ConPTY API for connecting child processes.  Key features:
+
+  - OSC 133 semantic marks allow __theming__ the the prompt, input and output as well as __folding__ the output and copying the input, output or both.  The resource ``prolog_terminal.fold_previous: @on`` or _Settings/Fold previous command_ allow automatic folding of old commands, showing only the commands.  The triangle next to a command and associated menu can be used to fold, unfold, copy, etc.
+  - OSC 8 links connect messages to source locations through `edit/1`.  Help pages displayed using `help/1` may contain links.  These too can be clicked, opening the related manual section.
+  - Left-click can be used to set the caret in the current input line.  Epilog also supports making a selection in the input line and delete, paste or type to replace the selection.   This causes Epilog to send edit commands to the libedit commandline editor to achieve the desired effect.
+
+### Epilog profiles
+
+Epilog terminals can be created using [epilog/1](https://www.swi-prolog.org/pldoc/doc_for?object=epilog/1).  In addition, _profiles_ may be defined using the multifile predicate `epilog:profile/2`.  The system predefines two profiles: `prolog` for running a normal Prolog console and `shell` for running `shell/0`.  `epilog:profile/2` can be used to change properties of these built-in profiles or define new profiles.  
+The menu option __File/New window with profile__ can be used to open a new console window.  Below are some examples.  Note that we can use the `profile(Name)` as first option to refine an existing profile.
+
+```
+:- multifile
+   epilog:profile/2.
+
+epilog:profile(shell,
+               [ background(lemonchiffon)
+               ]).
+epilog:profile(top,
+               [ profile(shell),
+                 title('Process top'),
+                 inject("top")
+               ]).
+epilog:profile(chat80,
+               [ title('Run CHAT80'),
+                 init(true),
+                 inject(test_chat)
+               ]).
+```
 
 
 ## Theme selection
