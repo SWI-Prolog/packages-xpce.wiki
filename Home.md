@@ -2,6 +2,7 @@
 
 XPCE is an object oriented system written in C that provides a rich set if built-in classes to build graphical user interfaces.   Built-in classes can be instantiated and controlled from Prolog.   It is also possible to subclass the built-in classes from Prolog.  XPCE is used to build the SWI-Prolog development tools.   Notably
 
+  - [[Tiling tools]]: Arrange tools
   - [[Epilog]]: the Prolog console.
   - [[PceEmacs]]: a GNU-Emacs clone written in XPCE+Prolog.
   - A graphical front-end for the Prolog [[debugger]].
